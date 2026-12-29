@@ -1,4 +1,4 @@
-# awkjs
+# Jawk
 
 An OCLIF command-line interface for GNU AWK 5.1 compiled to WebAssembly.
 
