@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "author": "John Brown",
   "bin": {
-    "awkjs": "./bin/run.js"
+    "jawk": "./bin/run.js"
   },
   "bugs": "https://github.com/johntebrown/jawk/issues",
   "dependencies": {
@@ -25,6 +25,7 @@
     "eslint-config-oclif": "^6",
     "eslint-config-prettier": "^10",
     "mocha": "^11",
+    "nexe": "^3.3.7",
     "oclif": "^4",
     "shx": "^0.3.3",
     "ts-node": "^10",
@@ -39,13 +40,18 @@
     "./oclif.manifest.json"
   ],
   "homepage": "https://github.com/johntebrown/jawk",
-  "keywords": ["awk", "gnu-awk", "webassembly", "cli"],
+  "keywords": [
+    "awk",
+    "gnu-awk",
+    "webassembly",
+    "cli"
+  ],
   "license": "GPL 2.0",
   "main": "dist/index.js",
   "type": "module",
   "oclif": {
-    "bin": "awkjs",
-    "dirname": "awkjs",
+    "bin": "jawk",
+    "dirname": "jawk",
     "commands": {
       "strategy": "single",
       "target": "./dist/commands/index.js"
@@ -59,6 +65,7 @@
   "repository": "johntebrown/jawk",
   "scripts": {
     "build": "shx rm -rf dist && tsc -b && npm run runtime:build",
+    "build:nexe": "npm run build && oclif manifest && node scripts/build-nexe.mjs",
     "dev": "npm run runtime:build && node --loader ts-node/esm bin/dev.js",
     "lint": "eslint",
     "package": "npm pack",
