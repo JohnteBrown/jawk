@@ -3,6 +3,8 @@
 **/.DS_Store
 /.idea
 /dist
+/release
+oclif.manifest.json
 /tmp
 /node_modules
 oclif.manifest.json
