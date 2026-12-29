@@ -95,7 +95,7 @@ export default class Awk extends Command {
       const programFiles: AwkRuntimeFile[] = await Promise.all(
         options.programPaths.map(async (path) => ({
           contents: path === '-' ? programStdin : await readInputFile(path),
-          path: path === '-' ? join(tmpdir(), `awkjs-stdin-${randomUUID()}.awk`) : path,
+          path: path === '-' ? join(tmpdir(), `jawk-stdin-${randomUUID()}.awk`) : path,
         })),
       )
       const inputFiles: AwkRuntimeFile[] = await Promise.all(
@@ -125,12 +125,12 @@ export default class Awk extends Command {
     } catch (error) {
       if (error instanceof InputReadError) {
         const reason = error.cause instanceof Error ? error.cause.message : String(error.cause)
-        this.error(`awkjs: ${error.message}: ${reason}`, {exit: 2})
+        this.error(`jawk: ${error.message}: ${reason}`, {exit: 2})
       }
 
       if (error instanceof AwkRuntimeInitializationError || error instanceof AwkRuntimeExecutionError) {
         const reason = error.cause instanceof Error ? error.cause.message : String(error.cause)
-        this.error(`awkjs: ${error.message}: ${reason}`, {exit: 1})
+        this.error(`jawk: ${error.message}: ${reason}`, {exit: 1})
       }
 
       throw error
