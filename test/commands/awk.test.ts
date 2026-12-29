@@ -8,11 +8,11 @@ import {fileURLToPath} from 'node:url'
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const executable = join(repositoryRoot, 'bin', 'run.js')
 
-describe('awkjs command', () => {
+describe('jawk command', () => {
   let workingDirectory: string
 
   beforeEach(async () => {
-    workingDirectory = await mkdtemp(join(tmpdir(), 'awkjs-cli-'))
+    workingDirectory = await mkdtemp(join(tmpdir(), 'jawk-cli-'))
   })
 
   afterEach(async () => {
@@ -154,7 +154,7 @@ describe('awkjs command', () => {
     const result = run(['--version'])
 
     expect(result.status).to.equal(0)
-    expect(result.stdout).to.contain('jawk/0.0.0')
+    expect(result.stdout).to.contain('jawk/0.0.1')
   })
 
   it('supports --help', () => {
@@ -162,6 +162,7 @@ describe('awkjs command', () => {
 
     expect(result.status).to.equal(0)
     expect(result.stdout).to.contain('Run a GNU AWK program')
+    expect(result.stdout).to.contain('$ jawk')
     expect(result.stdout).to.contain('-F')
     expect(result.stdout).to.contain('-f')
     expect(result.stdout).to.contain('-v')
