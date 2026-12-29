@@ -1,12 +1,12 @@
 {
   "name": "jawk",
   "description": "Standalone GNU AWK CLI running on WebAssembly",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "author": "John Brown",
   "bin": {
     "awkjs": "./bin/run.js"
   },
-  "bugs": "https://github.com/Github/jawk/issues",
+  "bugs": "https://github.com/johntebrown/jawk/issues",
   "dependencies": {
     "@oclif/core": "^4",
     "@oclif/plugin-help": "^6",
@@ -38,7 +38,7 @@
     "./dist",
     "./oclif.manifest.json"
   ],
-  "homepage": "https://github.com/Github/jawk",
+  "homepage": "https://github.com/johntebrown/jawk",
   "keywords": ["awk", "gnu-awk", "webassembly", "cli"],
   "license": "GPL 2.0",
   "main": "dist/index.js",
@@ -56,7 +56,7 @@
     ],
     "topicSeparator": " "
   },
-  "repository": "Github/jawk",
+  "repository": "johntebrown/jawk",
   "scripts": {
     "build": "shx rm -rf dist && tsc -b && npm run runtime:build",
     "dev": "npm run runtime:build && node --loader ts-node/esm bin/dev.js",
